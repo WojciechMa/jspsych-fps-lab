@@ -1,0 +1,33 @@
+{
+  "$schema": "./schema.json",
+  "title": "Doom: three levels",
+  "consent_html": "<p>This is the longer public demo of jspsych-fps-lab: three levels of Freedoom (MAP01, MAP02 and MAP06), up to 15 minutes of play each.</p>",
+  "instructions_html": "<h1>How to play</h1><p>W A S D move, the mouse turns, left click fires and E opens doors and presses switches. Esc pauses the game.</p><p>Find the exit of each level. A level ends at the exit, if you die, or after 15 minutes of play; the next one starts with full health and only the pistol.</p>",
+  "save": { "target": "download" },
+  "blocks": [
+    {
+      "trials": [
+        { "map": 1, "skill": 3, "time_limit": 900 },
+        { "map": 2, "skill": 3, "time_limit": 900 },
+        { "map": 6, "skill": 3, "time_limit": 900 }
+      ]
+    }
+  ],
+  "questionnaires": [
+    {
+      "type": "likert",
+      "questions": [
+        {
+          "name": "difficulty",
+          "prompt": "How hard were the levels?",
+          "labels": ["Very easy", "Easy", "Neither", "Hard", "Very hard"]
+        },
+        {
+          "name": "enjoyment",
+          "prompt": "How much did you enjoy playing?",
+          "labels": ["Not at all", "A little", "Moderately", "Quite a lot", "Very much"]
+        }
+      ]
+    }
+  ]
+}

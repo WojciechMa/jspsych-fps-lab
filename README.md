@@ -10,8 +10,24 @@ researcher-selected measures turn the play into data, and the consent page lists
 A study config picks the trials, measures and save target: download (the only target on Pages) or
 JATOS. DataPipe is planned as an alternative but not implemented yet. The public site plays MAP01
 of Freedoom Phase 2 from a trimmed IWAD (4.7 MB gzipped).
-The paradigms besides plain Doom so far are maze navigation (`?study=maze-demo`), the threat
-reaction corridor (`?study=threat-demo`) and the two-door bandit (`?study=bandit-demo`).
+The paradigms besides plain Doom so far are maze navigation, the threat reaction corridor and the
+two-door bandit (see [Live demo](#live-demo)).
+
+## Live demo
+
+The public site is <https://wojciechma.github.io/jspsych-fps-lab/>, rebuilt from `main` on every
+push. Data can only be downloaded there. Desktop Chromium-based browsers or Firefox, with keyboard and mouse.
+
+| Study | Content |
+|---|---|
+| [demo](https://wojciechma.github.io/jspsych-fps-lab/?study=demo) (also the default) | Freedoom MAP01, 60 s |
+| [classic-demo](https://wojciechma.github.io/jspsych-fps-lab/?study=classic-demo) | Freedoom MAP01, MAP02 and MAP06, up to 15 min each |
+| [maze-demo](https://wojciechma.github.io/jspsych-fps-lab/?study=maze-demo) | A practice maze, then two larger mazes; no monsters |
+| [threat-demo](https://wojciechma.github.io/jspsych-fps-lab/?study=threat-demo) | Monsters appear one at a time in a corridor; shoot each as fast as you can |
+| [bandit-demo](https://wojciechma.github.io/jspsych-fps-lab/?study=bandit-demo) | Choose between two doors that score with different, changing probabilities |
+| [builder.html](https://wojciechma.github.io/jspsych-fps-lab/builder.html) | Study builder: pick paradigms, maps and measures, and export a config |
+
+The configs are in [public/studies/](public/studies). `jatos-demo` only works on a JATOS server.
 
 ## Build and run
 
@@ -74,7 +90,8 @@ A study is a JSON file `public/studies/<id>.json`, checked against
 [public/studies/schema.json](public/studies/schema.json) when the page loads; any problem stops
 the page with a list of all of them. The page loads `?study=<id>` (default `demo`), or in JATOS
 the study named in the component's JSON input. [demo.json](public/studies/demo.json) is the Pages
-demo (download only); [jatos-demo.json](public/studies/jatos-demo.json) saves to JATOS;
+demo (download only); [classic-demo.json](public/studies/classic-demo.json) plays the three
+Freedoom levels of the trimmed IWAD for up to 15 min each; [jatos-demo.json](public/studies/jatos-demo.json) saves to JATOS;
 [maze-demo.json](public/studies/maze-demo.json) is a practice maze and two test mazes;
 [threat-demo.json](public/studies/threat-demo.json) a practice corridor and two test corridors;
 [bandit-demo.json](public/studies/bandit-demo.json) a practice round and a fixed (one reversal)
